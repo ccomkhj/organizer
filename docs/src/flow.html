@@ -1,40 +1,37 @@
 <!doctype html>
-<!-- Source of docs/flow.png. Render: see docs/src/render.sh -->
+<!-- Source of docs/flow.png. Render: docs/src/render.sh -->
 <meta charset="utf-8">
 <style>
-  body { margin: 0; font: 15px/1.4 -apple-system, system-ui, sans-serif; background: #fff; color: #1d1d1f; }
-  .wrap { width: 1200px; padding: 36px 40px; box-sizing: border-box; }
-  h1 { font-size: 20px; margin: 0 0 24px; font-weight: 600; }
-  .row { display: grid; grid-template-columns: 200px 60px 250px 60px 250px 60px 220px; align-items: center; }
-  .box { border: 1.5px solid #d0d0d6; border-radius: 12px; padding: 14px 16px; background: #fafafc; }
-  .box b { display: block; font-size: 16px; margin-bottom: 4px; }
-  .box small { color: #6e6e73; font-size: 13px; display: block; }
-  .box.src { background: #f4f0ff; border-color: #c9b8ff; }
-  .box.wiki { background: #eef6ff; border-color: #a9cdf5; }
-  .box.tt { background: #eefaf0; border-color: #a6dcb0; }
-  .box.out { background: #fff6e8; border-color: #f2cf93; }
-  .arrow { text-align: center; font-size: 26px; color: #8e8e93; }
-  .arrow small { display: block; font-size: 11px; color: #8e8e93; }
-  .stack > .box + .box { margin-top: 10px; }
-  code { background: #ececf0; padding: 0 4px; border-radius: 4px; font-size: 12.5px; }
-  .note { margin-top: 26px; color: #6e6e73; font-size: 13px; }
+  body { margin: 0; background: #fff; font: 16px/1.4 -apple-system, system-ui, sans-serif; color: #1d1d1f; }
+  .wrap { width: 1100px; padding: 40px 48px 44px; box-sizing: border-box; }
+  .row { display: grid; grid-template-columns: 1fr 56px 1fr 56px 1fr 56px 1fr; align-items: stretch; }
+  .step { text-align: center; }
+  .card { border-radius: 18px; padding: 22px 12px 18px; height: 132px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .icon { font-size: 40px; line-height: 1; margin-bottom: 10px; }
+  .name { font-weight: 650; font-size: 18px; }
+  .sub { font-size: 13px; color: #6e6e73; margin-top: 3px; }
+  .what { margin-top: 14px; font-size: 14.5px; color: #3a3a3c; padding: 0 6px; }
+  .num { display: inline-block; width: 22px; height: 22px; border-radius: 50%; color: #fff; font-size: 13px; font-weight: 700; line-height: 22px; margin-right: 6px; }
+  .a { display: flex; align-items: center; justify-content: center; height: 132px; font-size: 30px; color: #b0b0b8; }
+  .c1 { background: #f3efff; } .c1 .num { background: #7c5cff; }
+  .c2 { background: #eaf3ff; } .c2 .num { background: #2f7cf6; }
+  .c3 { background: #e9f8ee; } .c3 .num { background: #22a35a; }
+  .c4 { background: #fff4e3; } .c4 .num { background: #f29d12; }
+  .both { color: #22a35a; font-weight: 700; }
 </style>
 <div class="wrap">
-  <h1>How it works</h1>
   <div class="row">
-    <div class="stack">
-      <div class="box src"><b>Slack</b><small>DMs, mentions, threads</small></div>
-      <div class="box src"><b>Outlook</b><small>mail, calendar</small></div>
-    </div>
-    <div class="arrow">→<small>/sync</small></div>
-    <div class="box wiki"><b>Wiki (private repo)</b><small><code>daily/2026-08-26.md</code><br>exchanges · <code>- [ ]</code> actions · waiting-ons<br>people/ · topics/ · index</small></div>
-    <div class="arrow">⇄<small>ticktick.py sync</small></div>
-    <div class="box tt"><b>TickTick</b><small>one task per open box<br>tagged #person #topic<br>tick on your phone → <code>- [x]</code></small></div>
-    <div class="arrow">→<small>/today</small></div>
-    <div class="stack">
-      <div class="box out"><b>Briefing</b><small>top 5 · waiting on · aging<br>Slack DM + email</small></div>
-      <div class="box out"><b>GitHub</b><small>merged PR = done →<br>box ticked</small></div>
-    </div>
+    <div class="step"><div class="card c1"><div class="icon">💬</div><div class="name">Slack + Outlook</div><div class="sub">where work arrives</div></div>
+      <div class="what"><span class="num" style="background:#7c5cff">1</span><b>/sync</b> reads new messages</div></div>
+    <div class="a">→</div>
+    <div class="step"><div class="card c2"><div class="icon">📓</div><div class="name">Wiki</div><div class="sub">private git repo</div></div>
+      <div class="what"><span class="num" style="background:#2f7cf6">2</span>each to-do becomes <code>- [ ]</code> in today's note</div></div>
+    <div class="a both">⇄</div>
+    <div class="step"><div class="card c3"><div class="icon">✅</div><div class="name">TickTick</div><div class="sub">on your phone</div></div>
+      <div class="what"><span class="num" style="background:#22a35a">3</span>tick a task → the note says <code>- [x]</code></div></div>
+    <div class="a">→</div>
+    <div class="step"><div class="card c4"><div class="icon">☀️</div><div class="name">Morning briefing</div><div class="sub">Slack DM + email, 07:00</div></div>
+      <div class="what"><span class="num" style="background:#f29d12">4</span><b>/today</b> ranks what's left; merged PRs tick themselves</div></div>
   </div>
-  <div class="note">A weekday cloud routine runs <code>/today</code> at 07:00 (sync included); the laptop runs the same flows on demand. Both pull and push the wiki, so they never disagree.</div>
 </div>
+<style> code { white-space: nowrap; font: 13px ui-monospace, Menlo, monospace; background: #f0f0f3; padding: 1px 5px; border-radius: 5px; } </style>

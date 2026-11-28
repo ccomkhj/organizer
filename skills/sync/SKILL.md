@@ -65,7 +65,7 @@ One line per exchange, stating what was *settled or asked* — a reader six week
 
 ## 5. Close the loop
 
-Write each source's window end to its watermark, then commit and push the wiki as `sync <today>` (`CLAUDE.md` has the command). The next run, cloud or laptop, starts from whatever watermark reached `main`, so an unpushed sync is swept again. Then report in chat: the windows, counts per source, and the new action lines verbatim.
+Write each source's window end to its watermark, run `python3 skills/today/scripts/ticktick.py sync` so the new actions reach TickTick (a failure is reported, never fatal), then commit and push the wiki as `sync <today>` (`CLAUDE.md` has the command). The next run, cloud or laptop, starts from whatever watermark reached `main`, so an unpushed sync is swept again. Then report in chat: the windows, counts per source, and the new action lines verbatim.
 
 ## Scheduled runs
 

@@ -14,7 +14,7 @@ Two writers share it: a weekday cloud routine and the laptop. Every flow that wr
 - `wiki/topics/<slug>.md` — running notes on a topic that keeps recurring. Create one once a topic has spanned three daily notes, and link it from them as `[[topics/<slug>]]`.
 - `wiki/people/<Name>.md` — one page per person linked as `[[Name]]`: role, current threads, what they owe and are owed, short history. Created on first link, refreshed by `/sync`.
 - `wiki/.last-sync.<source>` — ISO timestamp of that source's last sweep end (`slack`, `outlook`). A failed source keeps its watermark; the others still advance.
-- `wiki/identity.md` — the owner's Slack user id and mailbox. Its absence means the wiki repo is not checked out.
+- `wiki/identity.md` — the owner's Slack user id and workspace, mailbox, GitHub org and timezone. Its absence means the wiki repo is not checked out.
 
 Every page opens with frontmatter: `type` (`daily`|`topic`|`person`|`index`), `date` (daily) or `updated` (everything else), and on daily notes the `people` and `topics` lists of what the note links.
 

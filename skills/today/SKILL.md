@@ -24,14 +24,14 @@ A failed source, a connector that will not resolve, or a failed TickTick sync ne
 
 An action may be finished without anyone saying so in Slack. Look for evidence from two places, then tick what is plainly done. If `gh` is unauthenticated or a repo is unreachable, say so in the status line and skip the rest of this step.
 
-**Cited PRs, anyone's.** Actions cite PRs as a full `https://github.com/ORG/REPO/pull/N` link, or as a bare `#N` with the repo named nearby (`dag_repo PRs … #331`). Resolve each:
+**Cited PRs, anyone's.** Actions cite PRs as a full `https://github.com/ORG/REPO/pull/N` link, or as a bare `#N` with the repo named nearby (`pipelines PRs … #331`). Resolve each:
 
 ```sh
 gh pr view <url> --json state,mergedAt,title,author,reviews
-gh pr view <N> --repo VOIDSTechnology/<repo> --json state,mergedAt,title,author,reviews
+gh pr view <N> --repo <org>/<repo> --json state,mergedAt,title,author,reviews
 ```
 
-A bare `#N` with no repo in the text is listed as unresolved.
+`<org>` is the GitHub org in `wiki/identity.md`. A bare `#N` with no repo in the text is listed as unresolved.
 
 **The owner's own activity** since the oldest open action was raised:
 
@@ -40,7 +40,7 @@ gh search prs --author @me --updated ">=<oldest open date>" --json repository,nu
 gh search commits --author "$(gh api user --jq .login)" --committer-date ">=<oldest open date>" --json repository,sha,commit,url --limit 100
 ```
 
-Match a result to an open action when it shares a ticket id (`DSE-1618`), a cited PR, or the action's repo together with its client or subject (`acme-shop`, `min_replicas`). Only activity on or after the action's note date counts.
+Match a result to an open action when it shares a ticket id (`ENG-1618`), a cited PR, or the action's repo together with its client or subject (`acme-shop`, `min_replicas`). Only activity on or after the action's note date counts.
 
 **Strong evidence ticks the box.** The line becomes `- [x] … · done per <PR or commit url> <date>`. Strong evidence means one of:
 
@@ -54,7 +54,7 @@ If anything was ticked, run `ticktick.py sync` (it completes those tasks), then 
 
 ## 4. Pull today's calendar
 
-`mcp__claude_ai_Microsoft_365__outlook_calendar_search` for today, `order: oldest`. Times in Europe/Berlin — the tool returns UTC. List only meetings still ahead. A meeting whose subject or attendees match an open action turns that action into prep work due before it.
+`mcp__claude_ai_Microsoft_365__outlook_calendar_search` for today, `order: oldest`. Times in the owner's timezone (`wiki/identity.md`) — the tool returns UTC. List only meetings still ahead. A meeting whose subject or attendees match an open action turns that action into prep work due before it.
 
 ## 5. Deliver the briefing
 
@@ -63,26 +63,26 @@ Scannable first, complete second: the owner reads the status line and `## Today`
 ```md
 **2026-08-27** · synced just now · 4 slack, 2 mail, 3 new actions · 13 open · 1 meeting left
 
-**Meetings** — 09:30 Daily Stand Up Tech Team (Tobi, Cristian, Illia, Pawan, Sergei)
+**Meetings** — 09:30 Daily Stand Up Tech Team (Sam, Lee, Robin, Alex)
 
 ## Today — 5 of 13
-1. **Start the `drmersclub` pipeline** — [[Pia Bahr]] blocked, cannot trigger from admin · `2026-08-26`
-2. **Deploy + test mcp_servers PR #104** — Cristian waiting since yesterday · PR #104 open · `2026-08-26`
+1. **Start the `acme-shop` pipeline** — [[Dana Fischer]] blocked, cannot trigger from admin · `2026-08-26`
+2. **Deploy + test api_server PR #104** — Sam waiting since yesterday · PR #104 open · `2026-08-26`
 
 ## Ticked from GitHub
-- **Triage dag_repo #303** — done per PR #303, merged 2026-08-26 · `2026-08-26`
+- **Triage pipelines #303** — done per PR #303, merged 2026-08-26 · `2026-08-26`
 
 ## Waiting on — 8
-- ⚠ **#custom-integrations** — glow25 plan feedback, was due EOD 2026-08-26 · nudge at standup
-- [[Jannis Baule]] — glow25 step 1 timeline · 1d
-- [[Tobias Wandersleb]] — interview recording feedback · 1d; nango.dev + Entra role · 2d, not urgent
+- ⚠ **#integrations** — northwind plan feedback, was due EOD 2026-08-26 · nudge at standup
+- [[Lee Moreau]] — northwind step 1 timeline · 1d
+- [[Robin Hale]] — interview feedback · 1d; SSO admin role · 2d, not urgent
 
 ## Aging — 7+ days, 2
-- **Answer Tom Kustak's 10 questions** — 24d, external · `2026-08-03` — still live, or drop?
+- **Answer Alex Novak's 10 questions** — 24d, external · `2026-08-03` — still live, or drop?
 
 ## Backlog — 6
-- Raise `voidsapi-external-prod` min_replicas → 2-3 · PR #6 merged 2026-08-21 · `2026-08-21`
-- `magicperfumes` airbyte date — blocked on Pia naming it · `2026-08-24`
+- Raise `api-external-prod` min_replicas → 2-3 · PR #6 merged 2026-08-21 · `2026-08-21`
+- `globex` import date — blocked on Dana naming it · `2026-08-24`
 ```
 
 What the example cannot show:
@@ -95,7 +95,7 @@ What the example cannot show:
 ## 6. When the user acts on an item in chat
 
 - **Marks it done** → check the box in its daily note and reply with the new open count and what moved into the top five.
-- **Asks you to do it** → look at the target system's current state first: the line was written from a Slack fragment and may already be partly done. Then do it, check the box, and append the outcome to the line (`· DSE-1618, PE-1597 created 2026-08-28`).
+- **Asks you to do it** → look at the target system's current state first: the line was written from a Slack fragment and may already be partly done. Then do it, check the box, and append the outcome to the line (`· ENG-1618, ENG-1597 created 2026-08-28`).
 
 Each box checked here is committed and pushed as `tick <date>`, then `ticktick.py sync` completes its TickTick task. Otherwise the routine re-raises the action the next morning. Person pages (`## Owed to`) are not touched here; `/lint` reconciles them.
 
@@ -107,10 +107,10 @@ When the cloud routine runs this, nobody is in chat. Never ask, never wait.
 - **Sync in full.** Follow every cursor, read the threads that carry a decision or a question, and refresh people pages, exactly as `/sync` says. Nobody is waiting on this run, so never sample or abridge. Anything left unread inside the window is lost for good once its watermark advances.
 - **Load connector tools before calling them.** They may be deferred. Fetch each one with ToolSearch first, `outlook_send_mail` included. A tool counts as missing only when ToolSearch cannot find it.
 - **Skip step 6.** Nobody is there to act in chat.
-- **Deliver the briefing twice.** The owner's Slack id and mailbox are in `wiki/identity.md`.
+- **Deliver the briefing twice.** The owner's Slack id, workspace and mailbox are in `wiki/identity.md`.
   - **Slack DM** — `mcp__claude_ai_Slack__slack_send_message` with `channel_id` = the owner's Slack id. Send the status line, the meetings line, `## Today`, and any ⚠ waiting-on lines, then the session link. Write it in standard markdown (the tool converts it), with `[[Name]]` as plain names and at most 5000 characters.
   - **Email** — `mcp__claude_ai_Microsoft_365__outlook_send_mail` to the owner's mailbox, subject `Briefing <date>`, `bodyType: "html"`. Send the full briefing, then the session link.
 - **Link every item to its note.** In both deliveries the backticked date becomes a link to that daily note, `[2026-08-26](https://github.com/ccomkhj/organizer-wiki/blob/main/daily/2026-08-26.md)`, so a line leads back to its source links. The repo is private, so only the owner can open it.
 - **Session link** — `echo "https://claude.ai/code/${CLAUDE_CODE_REMOTE_SESSION_ID/#cse_/session_}"`.
-- **Log the briefing.** Append `## [<date>] today | <n> open, <n> in Today | slack <permalink> · email sent` to `wiki/log.md`, naming a failed channel as `slack failed: <error>`. Take the permalink from what `slack_send_message` returns, or build it from the returned channel and `ts` (`https://voidsworld.slack.com/archives/<channel>/p<ts without the dot>`). Commit and push as `today <date>`. The wiki then records which briefing went out each morning, even though `/sync` skips it in the self-DM.
+- **Log the briefing.** Append `## [<date>] today | <n> open, <n> in Today | slack <permalink> · email sent` to `wiki/log.md`, naming a failed channel as `slack failed: <error>`. Take the permalink from what `slack_send_message` returns, or build it from the returned channel and `ts` (`https://<workspace>.slack.com/archives/<channel>/p<ts without the dot>`). Commit and push as `today <date>`. The wiki then records which briefing went out each morning, even though `/sync` skips it in the self-DM.
 - **Failures are reported, never fatal.** A channel that fails is named in the other one (`Slack DM failed: <error>`) and never stops it. If both fail, say so in the transcript. A failed sync is reported in the status line of both, as in step 1.

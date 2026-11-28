@@ -27,6 +27,8 @@ Your notes stay out of this repo. `wiki/` is a clone of a separate private repo 
    - Name: Ada Lovelace
    - Slack: `U01234567` (example.slack.com)
    - Mailbox: ada@example.com (Microsoft 365 / Outlook)
+   - GitHub org: `example-org`
+   - Timezone: Europe/London
    ```
 
 4. Run `/sync`. First run sweeps the last 24 hours and writes a `wiki/.last-sync.<source>` watermark per source; every run after that picks up where the last one stopped.

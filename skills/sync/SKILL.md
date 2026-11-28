@@ -69,4 +69,4 @@ Write each source's window end to its watermark, run `python3 skills/today/scrip
 
 ## Scheduled runs
 
-A Claude Code routine runs `/today` unattended on weekdays at 07:00 Europe/Berlin, and that run always syncs first (`skills/today/SKILL.md`, "Unattended runs"). It clones this repo and `ccomkhj/organizer-wiki`, links the latter to `./wiki`, and sees the claude.ai Slack and Microsoft 365 connectors. Its only state is what step 5 pushes: each run starts from a fresh clone.
+A Claude Code routine runs `/today` unattended on weekdays at 07:00 in the owner's timezone (`wiki/identity.md`), and that run always syncs first (`skills/today/SKILL.md`, "Unattended runs"). It clones this repo and `ccomkhj/organizer-wiki`, links the latter to `./wiki`, and sees the claude.ai Slack and Microsoft 365 connectors. Its only state is what step 5 pushes: each run starts from a fresh clone.

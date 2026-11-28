@@ -1,0 +1,85 @@
+<!doctype html>
+<!-- Source of docs/day.png — illustrative, all names fictional. Render: see docs/src/render.sh -->
+<meta charset="utf-8">
+<style>
+  body { margin: 0; font: 13.5px/1.45 -apple-system, system-ui, sans-serif; background: #f2f2f5; color: #1d1d1f; }
+  .wrap { width: 1200px; padding: 28px; box-sizing: border-box; display: grid; grid-template-columns: 1.15fr 1fr 0.85fr; gap: 20px; align-items: start; }
+  .card { background: #fff; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.08), 0 6px 18px rgba(0,0,0,.05); overflow: hidden; }
+  .bar { padding: 9px 14px; font-size: 12px; color: #6e6e73; border-bottom: 1px solid #ececf0; display: flex; gap: 6px; align-items: center; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: #ff5f57; } .dot:nth-child(2) { background: #febc2e; } .dot:nth-child(3) { background: #28c840; margin-right: 8px; }
+  .body { padding: 14px 18px 18px; }
+  .md { font: 12.5px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; color: #333; }
+  .md .h { color: #0a58ca; font-weight: 600; } .md .fm { color: #8e8e93; } .md .l { color: #8250df; } .md .u { color: #1a7f37; } .md .x { color: #8e8e93; }
+  h3 { margin: 0 0 6px; font-size: 14px; } h4 { margin: 14px 0 6px; font-size: 13px; color: #444; }
+  ol, ul { margin: 0; padding-left: 20px; } li { margin: 3px 0; }
+  .muted { color: #6e6e73; } .tag { color: #6e6e73; font-size: 12px; }
+  .warn { color: #c4321a; }
+  .tt .head { font-weight: 600; font-size: 16px; padding: 4px 0 10px; display: flex; justify-content: space-between; }
+  .task { display: grid; grid-template-columns: 18px 1fr; gap: 10px; padding: 9px 0; border-bottom: 1px solid #f0f0f3; }
+  .cb { width: 15px; height: 15px; border: 1.6px solid #b0b0b8; border-radius: 4px; margin-top: 2px; }
+  .cb.on { background: #4772fa; border-color: #4772fa; position: relative; } .cb.on::after { content: "✓"; color: #fff; font-size: 11px; position: absolute; left: 2px; top: -2px; }
+  .task.done .t { color: #aaa; text-decoration: line-through; }
+  .chips { margin-top: 4px; display: flex; gap: 5px; flex-wrap: wrap; }
+  .chip { font-size: 11px; padding: 1px 7px; border-radius: 9px; background: #eef2ff; color: #4058c8; }
+  .chip.tp { background: #eaf7ec; color: #2a7a3a; }
+  .caption { font-size: 12px; font-weight: 600; color: #6e6e73; margin: 0 0 8px 4px; text-transform: uppercase; letter-spacing: .04em; }
+</style>
+<div class="wrap">
+  <div>
+    <div class="caption">1 · /sync writes the daily note</div>
+    <div class="card"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>wiki/daily/2026-08-26.md</div>
+      <div class="body md"><span class="fm">---
+type: daily
+date: 2026-08-26
+people: [Dana Fischer, Sam Okafor, Lee Moreau]
+topics: [acme-shop, northwind]
+---</span>
+<span class="h">## Actions</span>
+<span class="x">- [x] Triage pipelines #303 — for <span class="l">[[Sam Okafor]]</span>, slack.com/… · done per PR #303 2026-08-26</span>
+<span class="u">- [ ]</span> Start the acme-shop pipeline — for <span class="l">[[Dana Fischer]]</span>, slack.com/… (<span class="l">[[topics/acme-shop]]</span>)
+<span class="u">- [ ]</span> Deploy + test api_server PR #104 — for <span class="l">[[Sam Okafor]]</span>, github.com/…
+
+<span class="h">## Waiting on</span>
+- <span class="l">[[Lee Moreau]]</span> — northwind step 1 timeline, slack.com/…
+
+<span class="h">## Exchanges</span>
+<span class="h">### Slack</span>
+- <span class="l">[[Dana Fischer]]</span> can't trigger the acme-shop run from admin; asked to start it manually. slack.com/…
+<span class="h">### Email</span>
+- <span class="l">[[Lee Moreau]]</span> — northwind kickoff moved to Thursday. outlook.office.com/…</div>
+    </div>
+  </div>
+  <div>
+    <div class="caption">2 · /today sends the briefing</div>
+    <div class="card"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>Slack DM · 07:02</div>
+      <div class="body">
+        <h3>2026-08-27</h3>
+        <div class="muted">synced just now · 4 slack, 2 mail · ticktick 2 open · 1 meeting left</div>
+        <h4>Meetings</h4>
+        <div>09:30 Stand-up (Sam, Lee, Robin, Alex)</div>
+        <h4>Today — 2 of 2</h4>
+        <ol>
+          <li><b>Start the acme-shop pipeline</b> — Dana blocked <span class="tag">· 2026-08-26</span></li>
+          <li><b>Deploy + test api_server PR #104</b> — Sam waiting <span class="tag">· PR #104 open · 2026-08-26</span></li>
+        </ol>
+        <h4>Ticked from GitHub</h4>
+        <ul><li>Triage pipelines #303 — done per PR #303, merged 2026-08-26</li></ul>
+        <h4>Waiting on — 1</h4>
+        <ul><li><span class="warn">⚠</span> Lee Moreau — northwind step 1 timeline · 1d</li></ul>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="caption">3 · tick it in TickTick</div>
+    <div class="card tt"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>TickTick</div>
+      <div class="body">
+        <div class="head"><span>Organizer</span><span class="muted">1</span></div>
+        <div class="task done"><div class="cb on"></div><div><div class="t">Start the acme-shop pipeline</div>
+          <div class="chips"><span class="chip">dana-fischer</span><span class="chip tp">acme-shop</span></div></div></div>
+        <div class="task"><div class="cb"></div><div><div class="t">Deploy + test api_server PR #104</div>
+          <div class="chips"><span class="chip">sam-okafor</span></div></div></div>
+        <div class="muted" style="margin-top:12px;font-size:12px">Next sync writes <code>- [x]</code> back into 2026-08-26.md and pushes it.</div>
+      </div>
+    </div>
+  </div>
+</div>

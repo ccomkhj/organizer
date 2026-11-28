@@ -6,6 +6,12 @@ A second brain for [Claude Code](https://claude.com/claude-code). It reads what 
 - `/today` — collect the open actions across those notes, say what needs doing, and mirror them into a TickTick list — completing a task there ticks the box in its daily note
 - `/lint` — health-check the wiki: dangling links, duplicate or stale actions, topics due for promotion
 
+![How it works: Slack and Outlook flow into a private wiki via /sync; the wiki syncs both ways with TickTick; /today sends a briefing and ticks work GitHub shows is done](docs/flow.png)
+
+![A day in it: the daily note /sync writes, the briefing /today sends, and the same actions as tagged TickTick tasks](docs/day.png)
+
+<sub>Illustrative, with fictional names and data. Sources in `docs/src/`; re-render with `docs/src/render.sh`.</sub>
+
 Your notes stay out of this repo. `wiki/` is a clone of a separate private repo and is ignored here, so only the skills and the conventions are public.
 
 ## Setup
